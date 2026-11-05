@@ -1,3 +1,42 @@
 {
-  json:code
+  "type": "struct",
+  "name": "EV",
+  "fields": [
+    {
+        "name": "EV_ID",
+        "type": "string",
+        "nullable": false,
+        "metadata": {
+          "comment": "",
+          "confidentiality": "private"
+        }
+    },
+    {
+        "name": "PPN_TS",
+        "type": "timestamp",
+        "nullable": false,
+        "metadata": {
+          "comment": "",
+          "confidentiality": "private"
+        }
+    },
+    {
+        "name": "DATA_SGRGTN_CDE",
+        "type": "string",
+        "nullable": false,
+        "metadata": {
+          "comment": "",
+          "confidentiality": "private"
+        }
+    },
+    {
+        "name": "DATA_SRCE_CDE",
+        "type": "string",
+        "nullable": false,
+        "metadata": {
+          "comment": "",
+          "confidentiality": "private"
+        }
+    }
+  ]
 }
