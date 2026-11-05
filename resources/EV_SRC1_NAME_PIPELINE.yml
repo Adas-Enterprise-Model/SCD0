@@ -1,1 +1,14 @@
-code
+resources:
+  pipelines:
+    EV_SRC1_NAME_PIPELINE:
+      name: EV_SRC1_NAME_PIPELINE
+      catalog: ${var.catalog}
+      target: ${var.schema}
+      channel: CURRENT
+      serverless: true
+      libraries:
+        - notebook:
+            path: ${var.framework_source_path}/dlt_pipeline
+
+  configuration:
+  
