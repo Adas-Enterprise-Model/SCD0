@@ -1,1 +1,45 @@
-code
+{
+    "dataFlowId": "EV",
+    "dataFlowGroup": "EV",
+    "dataFlowType": "flow",
+    "targetFormat": "delta",
+    "targetDetails": {
+        "table": "EV",
+        "schemaPath": "EV.json",
+        "tableProperties": {
+            "delta.enableChangeDataFeed": "true"
+        },
+        "partitionColumns": [],
+        "clusterByColumns": [
+            "EV_ID",
+            "PPN_TS",
+            "DATA_SRCE_CDE"
+        ]
+    },
+    "dataQualityExpectationsEnabled": false,
+    "quarantineMode": "off",
+    "quarantineTargetDetails": {},
+    "flowGroups": [
+        {
+            "flowGroupId": "EV",
+            "flows": {
+                "f_EV_SRC1_NAME": {
+                    "flowType": "append_view",
+                    "flowDetails": {
+                        "targetTable": "EV",
+                        "sourceView": "v_STG_SRC1_NAME_EV_APPEND"
+                    },
+                    "views": {
+                        "v_STG_SRC1_NAME_EV_APPEND": {
+                            "mode": "stream",
+                            "sourceType": "sql",
+                            "sourceDetails": {
+                                "sqlPath": "EV_SRC1_NAME_TFM.sql"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}
