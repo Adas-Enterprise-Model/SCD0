@@ -1,3 +1,5 @@
 {
-  dev: code
+  "tokens": {
+      "src1_dlt_bronze": "enterprise.src1_bronze"
+  }
 }
