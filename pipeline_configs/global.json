@@ -1,3 +1,7 @@
 {
-  global: file
+  "scheduler_config": {
+    "SRC1_NAME_EV": {
+      "wait_for_all_sources": true
+    }
+  }
 }
