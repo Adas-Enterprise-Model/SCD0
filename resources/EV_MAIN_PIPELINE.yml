@@ -1,45 +1,31 @@
-{
-    "dataFlowId": "EV",
-    "dataFlowGroup": "EV",
-    "dataFlowType": "flow",
-    "targetFormat": "delta",
-    "targetDetails": {
-        "table": "EV",
-        "schemaPath": "EV.json",
-        "tableProperties": {
-            "delta.enableChangeDataFeed": "true"
-        },
-        "partitionColumns": [],
-        "clusterByColumns": [
-            "EV_ID",
-            "PPN_TS",
-            "DATA_SRCE_CDE"
-        ]
-    },
-    "dataQualityExpectationsEnabled": false,
-    "quarantineMode": "off",
-    "quarantineTargetDetails": {},
-    "flowGroups": [
-        {
-            "flowGroupId": "EV",
-            "flows": {
-                "f_EV_SRC1_NAME": {
-                    "flowType": "append_view",
-                    "flowDetails": {
-                        "targetTable": "EV",
-                        "sourceView": "v_STG_SRC1_NAME_EV_APPEND"
-                    },
-                    "views": {
-                        "v_STG_SRC1_NAME_EV_APPEND": {
-                            "mode": "stream",
-                            "sourceType": "sql",
-                            "sourceDetails": {
-                                "sqlPath": "EV_SRC1_NAME_TFM.sql"
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    ]
-}
+resources:
+    pipelines:
+        EV_MAIN_PIPELINE:
+            name: EV_MAIN_PIPELINE
+            catalog: ${var.catalog}
+            target: ${var.schema}
+            channel: CURRENT
+            serverless: true
+            libraries: 
+            - notebook:
+                path: ${var.framework_source_path}/dlt_pipeline
+
+            configuration:
+                bundle.sourcePath: /Workspace/${workspace.file_path}/src
+                framework.sourcePath: /Workspace/${var.framework_source_path}
+                workspace.host: ${workspace.host}
+                bundle.target: ${bundle.target}
+                logicalEnv: ${var.logical_env}
+                pipeline.layer: ${var.layer}
+                pipeline.name: EV_MAIN_PIPELINE
+                pipeline.fileFilter: ev/dataflowspec/ev_main.json
+                spark.databricks.acl.needAdminPermissionToViewLogs: false
+
+    jobs:
+        EV_MAIN_SILVER_DLT_JOB:
+            name: EV_MAIN_SILVER_DLT_JOB
+            tasks:
+            - task_key: EV_MAIN_SILVER_DLT_JOB_OPERATIONAL
+              pipeline_task:
+                  pipeline_id: ${resources.pipelines.EV_MAIN_PIPELINE.id}
+            performance_target: STANDARD
