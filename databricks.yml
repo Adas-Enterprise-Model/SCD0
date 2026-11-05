@@ -1,1 +1,7 @@
-databricks
+bundle:
+  name: EV
+
+include:
+  - resources/EV_SRC1_NAME_PIPELINE.yml
+
+  
