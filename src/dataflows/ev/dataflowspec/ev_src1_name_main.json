@@ -1,0 +1,20 @@
+{
+    "dataflowId": "SRC1_NAME_EV",
+    "dataflowGroup": "SRC1_NAME_EV",
+    "dataFlowType": "flow",
+    "targetFormat": "delta",
+    "targetDetails": {
+        "table": "STG_SRC1_NAME_EV_APPND",
+        "schemaPath": "",
+        "tableProperties": {
+          "delta.enableChangeDataFeed": "true"        
+        },
+      "partitiontColumns": []
+    },
+    "dataQualityExpectationsEnabled": false,
+    "quarantineMode": "off",
+    "quarantineTargetDetails": {},
+    "flowGroups": [
+      
+    ]
+}
