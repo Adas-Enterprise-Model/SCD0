@@ -38,6 +38,22 @@
                             }
                         }
                     }
+                },
+                "f_EV_SRC2_NAME2": {
+                    "flowType": "append_view",
+                    "flowDetails": {
+                        "targetTable": "EV",
+                        "sourceView": "v_STG_SRC2_NAME2_EV_APPEND"
+                    },
+                    "views": {
+                        "v_STG_SRC2_NAME2_EV_APPEND": {
+                            "mode": "stream",
+                            "sourceType": "sql",
+                            "sourceDetails": {
+                                "sqlPath": "EV_SRC2_NAME2_TFM.sql"
+                            }
+                        }
+                    }
                 }
             }
         }
