@@ -1,11 +1,9 @@
 {
     "dataFlowId": "SCD0",
     "dataFlowGroup": "SCD0",
-    "dataFlowType": "flow",
     "targetFormat": "delta",
     "targetDetails": {
         "table": "SCD0",
-        "schemaPath": "SCD0.json",
         "tableProperties": {
             "delta.enableChangeDataFeed": "true"
         },
@@ -16,9 +14,6 @@
             "SRCE_CDE"
         ]
     },
-    "dataQualityExpectationsEnabled": false,
-    "quarantineMode": "off",
-    "quarantineTargetDetails": {},
     "flowGroups": [
         {
             "flowGroupId": "SCD0",
