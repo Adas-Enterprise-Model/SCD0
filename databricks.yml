@@ -1,8 +1,8 @@
 bundle:
-  name: EV
+  name: SCD0
 
 include:
-  - resources/EV_SRC1_NAME_PIPELINE.yml
-  - resources/EV_SRC2_NAME2_PIPELINE.yml
+  - resources/SCD0_SRC1_NAME_PIPELINE.yml
+  - resources/SCD0_SRC2_NAME2_PIPELINE.yml
 
   
