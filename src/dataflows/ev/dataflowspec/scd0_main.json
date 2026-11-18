@@ -13,7 +13,7 @@
         "clusterByColumns": [
             "SCD0_ID",
             "PPN_TS",
-            "DATA_SRCE_CDE"
+            "SRCE_CDE"
         ]
     },
     "dataQualityExpectationsEnabled": false,
