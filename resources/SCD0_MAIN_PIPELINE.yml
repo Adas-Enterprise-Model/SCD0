@@ -1,7 +1,7 @@
 resources:
     pipelines:
-        EV_MAIN_PIPELINE:
-            name: EV_MAIN_PIPELINE
+        SCD0_MAIN_PIPELINE:
+            name: SCD0_MAIN_PIPELINE
             catalog: ${var.catalog}
             target: ${var.schema}
             channel: CURRENT
@@ -17,15 +17,15 @@ resources:
                 bundle.target: ${bundle.target}
                 logicalEnv: ${var.logical_env}
                 pipeline.layer: ${var.layer}
-                pipeline.name: EV_MAIN_PIPELINE
-                pipeline.fileFilter: ev/dataflowspec/ev_main.json
+                pipeline.name: SCD0_MAIN_PIPELINE
+                pipeline.fileFilter: SCD0/dataflowspec/SCD0_main.json
                 spark.databricks.acl.needAdminPermissionToViewLogs: false
 
     jobs:
-        EV_MAIN_SILVER_DLT_JOB:
-            name: EV_MAIN_SILVER_DLT_JOB
+        SCD0_MAIN_SILVER_DLT_JOB:
+            name: SCD0_MAIN_SILVER_DLT_JOB
             tasks:
-            - task_key: EV_MAIN_SILVER_DLT_JOB_OPERATIONAL
+            - task_key: SCD0_MAIN_SILVER_DLT_JOB_OPERATIONAL
               pipeline_task:
-                  pipeline_id: ${resources.pipelines.EV_MAIN_PIPELINE.id}
+                  pipeline_id: ${resources.pipelines.SCD0_MAIN_PIPELINE.id}
             performance_target: STANDARD
