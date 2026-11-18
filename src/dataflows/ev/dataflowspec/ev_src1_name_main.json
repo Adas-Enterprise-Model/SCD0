@@ -1,10 +1,10 @@
 {
-    "dataflowId": "SRC1_NAME_EV",
-    "dataflowGroup": "SRC1_NAME_EV",
+    "dataflowId": "SRC1_NAME_SCD0",
+    "dataflowGroup": "SRC1_NAME_SCD0",
     "dataFlowType": "flow",
     "targetFormat": "delta",
     "targetDetails": {
-        "table": "STG_SRC1_NAME_EV_APPND",
+        "table": "STG_SRC1_NAME_SCD0_APPND",
         "schemaPath": "",
         "tableProperties": {
           "delta.enableChangeDataFeed": "true"        
@@ -16,17 +16,17 @@
     "quarantineTargetDetails": {},
     "flowGroups": [
       {
-          "flowGroupId": "SRC1_NAME_EV",
+          "flowGroupId": "SRC1_NAME_SCD0",
           "flows": {
-              "f_STG_SRC1_NAME_EV_APPND": {
+              "f_STG_SRC1_NAME_SCD0_APPND": {
                   "flowType": "append_view",
                   "flowDetails": {
-                      "targetTable": "STG_SRC1_NAME_EV_APPND",
-                      "sourceView": "v_STG_SRC1_NAME_EV_APPND"
+                      "targetTable": "STG_SRC1_NAME_SCD0_APPND",
+                      "sourcSCD0iew": "v_STG_SRC1_NAME_SCD0_APPND"
                       "column_prefix": ""
                   },
                   "views": {
-                      "v_STG_SRC1_NAME_EV_APPND": {
+                      "v_STG_SRC1_NAME_SCD0_APPND": {
                           "mode": "stream",
                           "sourceType": "delta",
                           "sourceDetails": {
