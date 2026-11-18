@@ -1,19 +1,14 @@
 {
     "dataflowId": "SRC1_NAME_SCD0",
     "dataflowGroup": "SRC1_NAME_SCD0",
-    "dataFlowType": "flow",
     "targetFormat": "delta",
     "targetDetails": {
         "table": "STG_SRC1_NAME_SCD0_APPND",
-        "schemaPath": "",
         "tableProperties": {
           "delta.enableChangeDataFeed": "true"        
         },
       "partitiontColumns": []
     },
-    "dataQualityExpectationsEnabled": false,
-    "quarantineMode": "off",
-    "quarantineTargetDetails": {},
     "flowGroups": [
       {
           "flowGroupId": "SRC1_NAME_SCD0",
