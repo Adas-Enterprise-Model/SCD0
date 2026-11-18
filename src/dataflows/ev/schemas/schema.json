@@ -21,7 +21,7 @@
         }
     },
     {
-        "name": "DATA_SGRGTN_CDE",
+        "name": "CDE_A",
         "type": "string",
         "nullable": false,
         "metadata": {
@@ -30,7 +30,7 @@
         }
     },
     {
-        "name": "DATA_SRCE_CDE",
+        "name": "SRCE_CDE",
         "type": "string",
         "nullable": false,
         "metadata": {
