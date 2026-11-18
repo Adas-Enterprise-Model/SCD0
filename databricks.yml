@@ -4,5 +4,7 @@ bundle:
 include:
   - resources/EV_SRC1_NAME_PIPELINE.yml
   - resources/EV_SRC2_NAME2_PIPELINE.yml
+  - resources/EV_SRC3_NAME3_PIPELINE.yml
+
 
   
