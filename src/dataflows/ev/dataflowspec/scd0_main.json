@@ -1,17 +1,17 @@
 {
-    "dataFlowId": "EV",
-    "dataFlowGroup": "EV",
+    "dataFlowId": "SCD0",
+    "dataFlowGroup": "SCD0",
     "dataFlowType": "flow",
     "targetFormat": "delta",
     "targetDetails": {
-        "table": "EV",
-        "schemaPath": "EV.json",
+        "table": "SCD0",
+        "schemaPath": "SCD0.json",
         "tableProperties": {
             "delta.enableChangeDataFeed": "true"
         },
         "partitionColumns": [],
         "clusterByColumns": [
-            "EV_ID",
+            "SCD0_ID",
             "PPN_TS",
             "DATA_SRCE_CDE"
         ]
@@ -21,36 +21,36 @@
     "quarantineTargetDetails": {},
     "flowGroups": [
         {
-            "flowGroupId": "EV",
+            "flowGroupId": "SCD0",
             "flows": {
-                "f_EV_SRC1_NAME": {
+                "f_SCD0_SRC1_NAME": {
                     "flowType": "append_view",
                     "flowDetails": {
-                        "targetTable": "EV",
-                        "sourceView": "v_STG_SRC1_NAME_EV_APPEND"
+                        "targetTable": "SCD0",
+                        "sourcSCD0iew": "v_STG_SRC1_NAME_SCD0_APPEND"
                     },
                     "views": {
-                        "v_STG_SRC1_NAME_EV_APPEND": {
+                        "v_STG_SRC1_NAME_SCD0_APPEND": {
                             "mode": "stream",
                             "sourceType": "sql",
                             "sourceDetails": {
-                                "sqlPath": "EV_SRC1_NAME_TFM.sql"
+                                "sqlPath": "SCD0_SRC1_NAME_TFM.sql"
                             }
                         }
                     }
                 },
-                "f_EV_SRC2_NAME2": {
+                "f_SCD0_SRC2_NAME2": {
                     "flowType": "append_view",
                     "flowDetails": {
-                        "targetTable": "EV",
-                        "sourceView": "v_STG_SRC2_NAME2_EV_APPEND"
+                        "targetTable": "SCD0",
+                        "sourcSCD0iew": "v_STG_SRC2_NAME2_SCD0_APPEND"
                     },
                     "views": {
-                        "v_STG_SRC2_NAME2_EV_APPEND": {
+                        "v_STG_SRC2_NAME2_SCD0_APPEND": {
                             "mode": "stream",
                             "sourceType": "sql",
                             "sourceDetails": {
-                                "sqlPath": "EV_SRC2_NAME2_TFM.sql"
+                                "sqlPath": "SCD0_SRC2_NAME2_TFM.sql"
                             }
                         }
                     }
