@@ -1,9 +1,9 @@
 {
   "type": "struct",
-  "name": "EV",
+  "name": "",
   "fields": [
     {
-        "name": "EV_ID",
+        "name": "ID",
         "type": "string",
         "nullable": false,
         "metadata": {
