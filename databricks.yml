@@ -4,5 +4,7 @@ bundle:
 include:
   - resources/SCD0_SRC1_NAME_PIPELINE.yml
   - resources/SCD0_SRC2_NAME2_PIPELINE.yml
+  - resources/SCD0_SRC15_NAME15_PIPELINE.yml
+  - resources/SCD0_SRC14_NAME14_PIPELINE.yml
 
   

@@ -50,6 +50,22 @@
                         }
                     }
                 },
+                "f_SCD0_SRC14_NAME14": {
+                    "flowType": "append_view",
+                    "flowDetails": {
+                        "targetTable": "SCD0",
+                        "sourcSCD0iew": "v_STG_SRC14_NAME14_SCD0_APPEND"
+                    },
+                    "views": {
+                        "v_STG_SRC14_NAME14_SCD0_APPEND": {
+                            "mode": "stream",
+                            "sourceType": "sql",
+                            "sourceDetails": {
+                                "sqlPath": "SCD0_SRC14_NAME14_TFM.sql"
+                            }
+                        }
+                    }
+                },
                 "f_SCD0_SRC15_NAME15": {
                     "flowType": "append_view",
                     "flowDetails": {
