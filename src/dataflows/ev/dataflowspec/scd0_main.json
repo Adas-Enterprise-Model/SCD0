@@ -22,7 +22,7 @@
                     "flowType": "append_view",
                     "flowDetails": {
                         "targetTable": "SCD0",
-                        "sourcSCD0iew": "v_STG_SRC1_NAME_SCD0_APPEND"
+                        "sourceview": "v_STG_SRC1_NAME_SCD0_APPEND"
                     },
                     "views": {
                         "v_STG_SRC1_NAME_SCD0_APPEND": {
@@ -34,18 +34,34 @@
                         }
                     }
                 },
-                "f_SCD0_SRC2_NAME2": {
+                "f_SCD0_SRC1_NAME2": {
                     "flowType": "append_view",
                     "flowDetails": {
                         "targetTable": "SCD0",
-                        "sourcSCD0iew": "v_STG_SRC2_NAME2_SCD0_APPEND"
+                        "sourceview": "v_STG_SRC1_NAME2_SCD0_APPEND"
                     },
                     "views": {
-                        "v_STG_SRC2_NAME2_SCD0_APPEND": {
+                        "v_STG_SRC1_NAME2_SCD0_APPEND": {
                             "mode": "stream",
                             "sourceType": "sql",
                             "sourceDetails": {
-                                "sqlPath": "SCD0_SRC2_NAME2_TFM.sql"
+                                "sqlPath": "SCD0_SRC1_NAME2_TFM.sql"
+                            }
+                        }
+                    }
+                },
+                "f_SCD0_SRC1_NAME15": {
+                    "flowType": "append_view",
+                    "flowDetails": {
+                        "targetTable": "SCD0",
+                        "sourceview": "v_STG_SRC1_NAME15_SCD0_APPEND"
+                    },
+                    "views": {
+                        "v_STG_SRC2_NAME15_SCD0_APPEND": {
+                            "mode": "stream",
+                            "sourceType": "sql",
+                            "sourceDetails": {
+                                "sqlPath": "SCD0_SRC2_NAME15_TFM.sql"
                             }
                         }
                     }
