@@ -1,0 +1,30 @@
+resources:
+  pipelines:
+    SCD0_SRC15_NAME15_PIPELINE:
+      name: SCD0_SRC15_NAME15_PIPELINE
+      catalog: ${var.catalog}
+      target: ${var.schema}
+      channel: CURRENT
+      serverless: true
+      libraries:
+        - notebook:
+            path: ${var.framework_source_path}/dlt_pipeline
+
+    configuration:
+      bundle.sourcePath: /Workspace/${workspace.file_path}/src
+      framework.sourcePath: /Workspace/${var.framework_source_path}
+      workspace.host: ${workspace.host}
+      bundle.target: ${bundle.target}
+      logicalEnv: ${var.logical_env}
+      pipeline.layer: ${var.layer}
+      pipeline.name: SCD0_SRC15_NAME15_PIPELINE
+      pipeline.fileFilter: SCD0/dataflowspec/SCD0_src15_name15_main.json
+      spark.databricks.acl.needAdminPermissionToViewLogs: false
+
+  jobs:
+    SCD0_SRC15_NAME15_SILVER_DLT_JOB:
+      name: SCD0_SRC15_NAME15_SILVER_DLT_JOB
+      tasks:
+        - task_key: SCD0_SRC15_NAME15_SILVER_DLT_JOB_OPERATIONAL
+          pipeline_task: 
+            pipeline_id: ${resources.pipelines.SCD0_SRC15_NAME15_PIPELINE.id}
