@@ -1,9 +1,9 @@
 {
-    "dataflowId": "SRC1_NAME15_SCD0",
-    "dataflowGroup": "SRC1_NAME15_SCD0",
+    "dataflowId": "SRC15_NAME15_SCD0",
+    "dataflowGroup": "SRC15_NAME15_SCD0",
     "targetFormat": "delta",
     "targetDetails": {
-        "table": "STG_SRC1_NAME15_SCD0_APPND",
+        "table": "STG_SRC15_NAME15_SCD0_APPND",
         "tableProperties": {
           "delta.enableChangeDataFeed": "true"        
         },
@@ -11,17 +11,17 @@
     },
     "flowGroups": [
       {
-          "flowGroupId": "SRC1_NAME15_SCD0",
+          "flowGroupId": "SRC15_NAME15_SCD0",
           "flows": {
-              "f_STG_SRC1_NAME15_SCD0_APPND": {
+              "f_STG_SRC15_NAME15_SCD0_APPND": {
                   "flowType": "append_view",
                   "flowDetails": {
-                      "targetTable": "STG_SRC1_NAME15_SCD0_APPND",
-                      "sourceview": "v_STG_SRC1_NAME15_SCD0_APPND"
+                      "targetTable": "STG_SRC15_NAME15_SCD0_APPND",
+                      "sourceview": "v_STG_SRC15_NAME15_SCD0_APPND"
                       "column_prefix": ""
                   },
                   "views": {
-                      "v_STG_SRC1_NAME15_SCD0_APPND": {
+                      "v_STG_SRC15_NAME15_SCD0_APPND": {
                           "mode": "stream",
                           "sourceType": "delta",
                           "sourceDetails": {
