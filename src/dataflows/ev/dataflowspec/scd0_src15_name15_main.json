@@ -1,0 +1,45 @@
+{
+    "dataflowId": "SRC15_NAME15_SCD0",
+    "dataflowGroup": "SRC15_NAME15_SCD0",
+    "targetFormat": "delta",
+    "targetDetails": {
+        "table": "STG_SRC15_NAME15_SCD0_APPND",
+        "tableProperties": {
+          "delta.enableChangeDataFeed": "true"        
+        },
+      "partitiontColumns": []
+    },
+    "flowGroups": [
+      {
+          "flowGroupId": "SRC15_NAME15_SCD0",
+          "flows": {
+              "f_STG_SRC15_NAME15_SCD0_APPND": {
+                  "flowType": "append_view",
+                  "flowDetails": {
+                      "targetTable": "STG_SRC15_NAME15_SCD0_APPND",
+                      "sourceview": "v_STG_SRC15_NAME15_SCD0_APPND"
+                      "column_prefix": ""
+                  },
+                  "views": {
+                      "v_STG_SRC15_NAME15_SCD0_APPND": {
+                          "mode": "stream",
+                          "sourceType": "delta",
+                          "sourceDetails": {
+                              "database": "{src1_dlt_bronze}",
+                              "table": "src1_transaction",
+                              "cdfEnabled": true,
+                              "selectExp": [
+                                  "id",
+                                  "name",
+                                  "detail1",
+                                  "detail2"
+                              ],
+                              "whereClause": [""]
+                          }
+                      }
+                  }
+              }
+          }
+      }
+    ]
+}
